@@ -1,0 +1,13 @@
+{
+  "name": "lazarus",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Scans a GitHub repo's markdown files for dead or broken links and proposes fixes.",
+  "license": "MIT",
+  "scripts": {
+    "install:all": "npm --prefix frontend install && npm --prefix backend install",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev:backend": "npm --prefix backend run dev",
+    "typecheck": "npm --prefix frontend run typecheck && npm --prefix backend run typecheck"
+  }
+}

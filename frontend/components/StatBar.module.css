@@ -1,0 +1,49 @@
+.wrap {
+  max-width: 52rem;
+}
+
+.headline {
+  font-size: clamp(2.4rem, 6vw, 4.4rem);
+  line-height: 1;
+  letter-spacing: -0.015em;
+}
+
+.sub {
+  margin-top: 1rem;
+  color: var(--bone-dim);
+  font-size: var(--text-md);
+}
+
+.sub code {
+  font-size: 0.9em;
+  color: var(--bone);
+}
+
+.bar {
+  display: flex;
+  gap: 3px;
+  height: 14px;
+  margin-top: 1.75rem;
+}
+
+.bar span {
+  min-width: 6px;
+  border-radius: 3px;
+}
+
+.risen {
+  background: var(--wisp);
+  box-shadow: 0 0 18px -2px rgba(127, 229, 208, 0.55);
+}
+
+.stuck {
+  background: var(--rust);
+}
+
+.blocked {
+  background: var(--frost);
+}
+
+.unsure {
+  background: var(--lilac);
+}

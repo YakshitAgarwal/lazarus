@@ -1,0 +1,49 @@
+-- PostgreSQL schema. Run once at startup (CREATE ... IF NOT EXISTS keeps it safe to repeat).
+--
+-- TODO: write these statements.
+--
+-- 1. Table scans
+--      id            uuid primary key
+--      repo_url      text not null
+--      repo_full_name text not null              -- "owner/repo"
+--      status        text not null               -- 'queued' | 'running' | 'done' | 'failed'
+--      files_scanned integer not null default 0
+--      total_links   integer not null default 0
+--      ok_count      integer not null default 0
+--      dead_count    integer not null default 0
+--      blocked_count integer not null default 0
+--      unsure_count  integer not null default 0
+--      resurrected_count integer not null default 0
+--      error         text
+--      created_at    timestamptz not null default now()
+--      finished_at   timestamptz
+--    Add a CHECK constraint on status.
+--
+-- 2. Table links  (store only links whose status is not 'ok'; the report never needs the healthy ones)
+--      id            text not null                -- the stable id from the pipeline
+--      scan_id       uuid not null references scans(id) on delete cascade
+--      file          text not null
+--      line          integer not null
+--      link_text     text not null default ''
+--      url           text not null
+--      kind          text not null                -- 'external' | 'relative' | 'anchor'
+--      status        text not null                -- 'dead' | 'blocked' | 'unsure'
+--      http_code     integer
+--      reason        text not null
+--      resolution_type text not null default 'none'  -- 'wayback' | 'ai' | 'none'
+--      resolution_url  text
+--      resolution_verified boolean not null default false
+--      resolution_confidence real
+--      resolution_note text
+--      primary key (scan_id, id)
+--    Add an index on (scan_id, file, line).
+--
+-- 3. Table url_cache  (shared across scans so repeat links are not requested again)
+--      url           text primary key
+--      status        text not null                -- 'ok' | 'dead' | 'blocked' | 'unsure'
+--      http_code     integer
+--      reason        text not null
+--      checked_at    timestamptz not null default now()
+--    Add an index on checked_at. Rows older than the configured TTL (default 24 hours) are treated as missing.
+--
+-- 4. Optional cleanup: a statement or scheduled job that deletes scans older than 30 days.

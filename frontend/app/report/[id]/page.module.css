@@ -1,0 +1,88 @@
+.page {
+  padding-block: clamp(1.5rem, 4vw, 3rem) clamp(3rem, 6vw, 5rem);
+}
+
+.ledger {
+  margin-top: clamp(2rem, 5vw, 3.5rem);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-bottom: 1.75rem;
+}
+
+.toolbar > :first-child {
+  flex: 1 1 36rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-bottom: 0.6rem;
+}
+
+.group {
+  margin-top: 1.5rem;
+  overflow: hidden;
+}
+
+.file {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  padding: 1.1rem 1.75rem;
+  font-family: var(--font-ui), system-ui, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.file code {
+  color: var(--bone);
+  overflow-wrap: anywhere;
+}
+
+.file span {
+  color: var(--ash);
+  font-weight: 400;
+  font-size: 0.85rem;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-top: 2rem;
+  padding: 1.75rem;
+}
+
+.empty h2 {
+  font-size: var(--text-xl);
+}
+
+.empty p {
+  max-width: 34rem;
+  color: var(--bone-dim);
+}
+
+.errorTitle {
+  margin-bottom: 0.5rem;
+  font-size: var(--text-xl);
+}
+
+.page :global(.alert) p {
+  margin-bottom: 1rem;
+}

@@ -1,0 +1,98 @@
+.form {
+  max-width: 38rem;
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0.45rem 0.45rem 1.15rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: rgba(10, 13, 22, 0.78);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.field:focus-within {
+  border-color: var(--wisp-line);
+  box-shadow: 0 0 0 5px var(--wisp-soft);
+}
+
+.field[data-invalid="true"] {
+  border-color: var(--rust-line);
+  box-shadow: 0 0 0 5px var(--rust-soft);
+}
+
+.icon {
+  flex: none;
+  color: var(--ash);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.7rem 0.2rem;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--bone);
+  font: 500 1rem var(--font-mono), ui-monospace, monospace;
+}
+
+.input::placeholder {
+  color: var(--ash);
+}
+
+.error {
+  min-height: 1.6rem;
+  margin: 0.7rem 0 0 1.15rem;
+  color: var(--rust);
+  font-size: var(--text-sm);
+}
+
+.examples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-top: 0.6rem;
+  color: var(--ash);
+  font-size: var(--text-sm);
+}
+
+.example {
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--bone-dim);
+  font: 500 0.8rem var(--font-mono), ui-monospace, monospace;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+
+.example:hover {
+  border-color: var(--line-strong);
+  color: var(--bone);
+  background: rgba(233, 227, 211, 0.05);
+}
+
+.or {
+  color: var(--ash);
+}
+
+@media (max-width: 560px) {
+  .field {
+    flex-wrap: wrap;
+    padding: 0.9rem;
+    border-radius: 18px;
+  }
+
+  .field :global(.btn) {
+    width: 100%;
+  }
+
+  .input {
+    flex-basis: calc(100% - 2rem);
+  }
+}
